@@ -5,16 +5,18 @@
   "headline": "МІЙ МЕДІАЦЕНТР",
   "menu": [
     {
+      "icon": "music-note",
       "label": "📻 Радіо",
       "data": {
+        "headline": "Радіо",
         "pages": [
           {
             "items": [
               {
                 "type": "button",
-                "label": "Відкрити радіо",
                 "icon": "radio",
                 "layout": "0,0,6,3",
+                "label": "Відкрити Радіо",
                 "action": "link:https://radioon.pp.ua"
               }
             ]
@@ -23,17 +25,19 @@
       }
     },
     {
-      "label": "🎬 ZONA",
+      "icon": "movie",
+      "label": "🎬 ZONA — встановлення",
       "data": {
+        "headline": "ZONA",
         "pages": [
           {
             "items": [
               {
                 "type": "button",
-                "label": "Відкрити ZONA",
-                "icon": "movie",
-                "layout": "0,0,6,3",
-                "action": "link:https://m.zona.ms"
+                "icon": "web-asset",
+                "layout": "0,0,8,3",
+                "label": "Інструкція встановлення ZONA",
+                "action": "link:https://az1.zona.pub/faq/general-questions/install-zona-webos-tizen-vidaa"
               }
             ]
           }
@@ -41,17 +45,19 @@
       }
     },
     {
+      "icon": "web-asset",
       "label": "🌐 Мої сайти",
       "data": {
+        "headline": "Мої сайти",
         "pages": [
           {
             "items": [
               {
                 "type": "button",
-                "label": "Відкрити мої сайти",
                 "icon": "web",
                 "layout": "0,0,6,3",
-                "action": "link:window:https://armstrongskot-cmd.github.io/media-center/index.html"
+                "label": "Відкрити Мої сайти",
+                "action": "link:https://armstrongskot-cmd.github.io/media-center/index.html"
               }
             ]
           }
