@@ -1,0 +1,62 @@
+
+{
+  "name": "Медіацентр",
+  "version": "1.0.0",
+  "headline": "МІЙ МЕДІАЦЕНТР",
+  "menu": [
+    {
+      "label": "📻 Радіо",
+      "data": {
+        "pages": [
+          {
+            "items": [
+              {
+                "type": "button",
+                "label": "Відкрити радіо",
+                "icon": "radio",
+                "layout": "0,0,6,3",
+                "action": "link:https://radioon.pp.ua"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "🎬 ZONA",
+      "data": {
+        "pages": [
+          {
+            "items": [
+              {
+                "type": "button",
+                "label": "Відкрити ZONA",
+                "icon": "movie",
+                "layout": "0,0,6,3",
+                "action": "link:https://m.zona.ms"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "🌐 Мої сайти",
+      "data": {
+        "pages": [
+          {
+            "items": [
+              {
+                "type": "button",
+                "label": "Відкрити мої сайти",
+                "icon": "web",
+                "layout": "0,0,6,3",
+                "action": "link:window:https://armstrongskot-cmd.github.io/media-center/index.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
