@@ -1,75 +1,65 @@
 
 {
-  "name": "Мій медіацентр",
-  "version": "3.0.0",
   "headline": "МІЙ МЕДІАЦЕНТР",
   "menu": [
     {
-      "label": "📻 РАДІО",
       "icon": "radio",
+      "label": "📻 Радіо",
       "data": {
         "type": "pages",
-        "headline": "РАДІО",
-        "pages": [
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:radio",
+          "color": "msx-glass"
+        },
+        "items": [
           {
-            "items": [
-              {
-                "type": "button",
-                "layout": "0,0,6,3",
-                "label": "ВІДКРИТИ РАДІО",
-                "icon": "radio",
-                "action": "link:https://radioon.pp.ua"
-              }
-            ]
+            "title": "Відкрити Радіо",
+            "action": "link:https://radioon.pp.ua"
           }
         ]
       }
     },
     {
-      "label": "🎬 ZONA",
       "icon": "movie",
+      "label": "🎬 ZONA",
       "data": {
         "type": "pages",
-        "headline": "ZONA — ОНЛАЙН",
-        "pages": [
+        "template": {
+          "type": "separate",
+          "layout": "0,0,8,3",
+          "icon": "msx-white-soft:movie",
+          "color": "msx-glass"
+        },
+        "items": [
           {
-            "items": [
-              {
-                "type": "button",
-                "layout": "0,0,8,3",
-                "label": "ВІДКРИТИ ZONA",
-                "icon": "movie",
-                "action": "link:window:https://w1.zona.im"
-              },
-              {
-                "type": "button",
-                "layout": "0,3,8,2",
-                "label": "ІНСТРУКЦІЯ ДЛЯ ANDROID TV",
-                "icon": "info",
-                "action": "link:window:https://az1.zona.pub/faq/general-questions"
-              }
-            ]
+            "title": "Запустити ZONA",
+            "action": "start",
+            "data": {
+              "name": "Mame:Zona",
+              "version": "v1.1.3",
+              "parameter": "content:https://m.zona.ms/msx/start.json"
+            }
           }
         ]
       }
     },
     {
-      "label": "🌐 МОЇ САЙТИ",
       "icon": "web",
+      "label": "🌐 Мої сайти",
       "data": {
         "type": "pages",
-        "headline": "МОЇ САЙТИ",
-        "pages": [
+        "template": {
+          "type": "separate",
+          "layout": "0,0,8,3",
+          "icon": "msx-white-soft:web",
+          "color": "msx-glass"
+        },
+        "items": [
           {
-            "items": [
-              {
-                "type": "button",
-                "layout": "0,0,8,3",
-                "label": "ВІДКРИТИ МОЇ САЙТИ",
-                "icon": "web",
-                "action": "link:window:https://armstrongskot-cmd.github.io/media-center/index.html"
-              }
-            ]
+            "title": "Відкрити Мої сайти",
+            "action": "link:https://armstrongskot-cmd.github.io/media-center/index.html"
           }
         ]
       }
