@@ -3,7 +3,7 @@
   "headline": "МІЙ МЕДІАЦЕНТР",
   "menu": [
     {
-      "icon": "radio",
+      "icon": "msx-white-soft:radio",
       "label": "📻 Радіо",
       "data": {
         "type": "pages",
@@ -22,7 +22,7 @@
       }
     },
     {
-      "icon": "movie",
+      "icon": "msx-white-soft:movie",
       "label": "🎬 ZONA",
       "data": {
         "type": "pages",
@@ -46,7 +46,7 @@
       }
     },
     {
-      "icon": "web",
+      "icon": "msx-white-soft:web",
       "label": "🌐 Мої сайти",
       "data": {
         "type": "pages",
