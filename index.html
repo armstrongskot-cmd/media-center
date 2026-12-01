@@ -1,107 +1,363 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>MSX My Sites Plugin</title>
-<script src="//msx.benzac.de/js/tvx-plugin.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Мої сайти — Медіацентр</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #63caff;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-top: 30px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 12px 0;
+  border: 2px solid #42536b;
+  border-radius: 9px;
+  background: #243248;
+  color: white;
+  font-size: 17px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 9px;
+  background: #168bd0;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:focus,
+input:focus {
+  outline: 3px solid #80d5ff;
+}
+
+.site {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #40536b;
+  border-radius: 10px;
+  background: #202e42;
+  overflow-wrap: anywhere;
+}
+
+.site-title {
+  color: #70ceff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.site-address {
+  margin: 9px 0;
+  color: #c1ccda;
+  font-size: 13px;
+}
+
+.delete-button {
+  background: #b83242;
+}
+
+#message {
+  min-height: 24px;
+  color: #8fe6a4;
+}
+
+.empty {
+  color: #bdc9d8;
+  padding: 15px 0;
+}
+
+.info {
+  margin-top: 25px;
+  color: #9eafc3;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>🌐 Мої сайти</h1>
+<p>Тут ти можеш зберігати власні сайти та відкривати їх у будь-який момент.</p>
+
+<h2>＋ Додати новий сайт</h2>
+
+<input
+  id="siteName"
+  type="text"
+  placeholder="Назва сайту"
+  autocomplete="off"
+>
+
+<input
+  id="siteUrl"
+  type="text"
+  placeholder="Адреса сайту: https://example.com"
+  autocomplete="url"
+>
+
+<button id="addButton">
+  ЗБЕРЕГТИ САЙТ
+</button>
+
+<div id="message" aria-live="polite"></div>
+
+<h2>📚 Мої збережені сайти</h2>
+
+<div id="siteList"></div>
+
+<p class="info">
+  Сайти зберігаються у локальному сховищі браузера цього пристрою.
+</p>
+
+</main>
+
 <script>
 (function () {
-    "use strict";
+  "use strict";
 
-    var STORAGE_KEY = "my_saved_sites";
-    var storage = null;
+  var KEY = "media_center_saved_sites_v2";
 
-    function MySitesHandler() {
+  var nameInput = document.getElementById("siteName");
+  var urlInput = document.getElementById("siteUrl");
+  var message = document.getElementById("message");
+  var siteList = document.getElementById("siteList");
+  var addButton = document.getElementById("addButton");
 
-        this.init = function () {
-        };
+  function getSites() {
+    try {
+      var value = localStorage.getItem(KEY);
+      var sites = value ? JSON.parse(value) : [];
 
-        this.ready = function () {
-            storage = TVXServices.storage;
-        };
+      return Array.isArray(sites) ? sites : [];
+    } catch (error) {
+      message.textContent =
+        "Помилка читання сховища. Перевір доступ до локальних даних.";
+      return [];
+    }
+  }
 
-        this.handleEvent = function (data) {
-        };
+  function saveSites(sites) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(sites));
+      return true;
+    } catch (error) {
+      message.textContent =
+        "Не вдалося зберегти сайт. Сховище недоступне або заповнене.";
+      return false;
+    }
+  }
 
-        this.handleData = function (data) {
-        };
+  function normalizeUrl(value) {
+    value = value.trim();
 
-        this.handleRequest = function (dataId, data, callback) {
-            var sites = [];
-            var result = null;
-
-            try {
-                sites = storage.get(STORAGE_KEY, []);
-
-                if (typeof sites === "string") {
-                    sites = JSON.parse(sites);
-                }
-
-                if (!Array.isArray(sites)) {
-                    sites = [];
-                }
-
-                if (dataId === "get_sites") {
-                    result = sites;
-                }
-
-                else if (dataId === "add_site") {
-                    var name = data && data.name;
-                    var url = data && data.url;
-
-                    if (!name || !url ||
-                        !/^https?:\/\/.+/i.test(url)) {
-                        callback(null);
-                        return;
-                    }
-
-                    sites.push({
-                        name: String(name),
-                        url: String(url)
-                    });
-
-                    storage.set(STORAGE_KEY, sites);
-                    storage.flush();
-
-                    result = sites;
-                }
-
-                else if (dataId === "delete_site") {
-                    var index = data && data.index;
-
-                    if (typeof index === "number" &&
-                        index >= 0 && index < sites.length) {
-                        sites.splice(index, 1);
-                        storage.set(STORAGE_KEY, sites);
-                        storage.flush();
-                    }
-
-                    result = sites;
-                }
-
-                callback(result);
-
-            } catch (error) {
-                TVXInteractionPlugin.error(
-                    "Помилка роботи зі сховищем",
-                    error,
-                    true
-                );
-                callback(null);
-            }
-        };
+    if (!/^https?:\/\//i.test(value)) {
+      value = "https://" + value;
     }
 
-    TVXPluginTools.onReady(function () {
-        TVXInteractionPlugin.setupHandler(
-            new MySitesHandler()
-        );
-        TVXInteractionPlugin.init();
+    try {
+      var parsed = new URL(value);
+
+      if (
+        parsed.protocol !== "http:" &&
+        parsed.protocol !== "https:"
+      ) {
+        return null;
+      }
+
+      return parsed.href;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function createElement(tag, className, text) {
+    var element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  function renderSites() {
+    siteList.innerHTML = "";
+
+    var sites = getSites();
+
+    if (sites.length === 0) {
+      siteList.appendChild(
+        createElement(
+          "p",
+          "empty",
+          "Тут поки немає сайтів. Додай перший сайт вище."
+        )
+      );
+      return;
+    }
+
+    sites.forEach(function (site) {
+      var card = createElement("div", "site");
+
+      var title = createElement(
+        "div",
+        "site-title",
+        site.name
+      );
+
+      var address = createElement(
+        "div",
+        "site-address",
+        site.url
+      );
+
+      var openButton = createElement(
+        "button",
+        "",
+        "ВІДКРИТИ САЙТ"
+      );
+
+      openButton.onclick = function () {
+        window.location.href = site.url;
+      };
+
+      var deleteButton = createElement(
+        "button",
+        "delete-button",
+        "ВИДАЛИТИ САЙТ"
+      );
+
+      deleteButton.onclick = function () {
+        if (!confirm("Видалити сайт «" + site.name + "»?")) {
+          return;
+        }
+
+        var updated = getSites().filter(function (item) {
+          return item.id !== site.id;
+        });
+
+        if (saveSites(updated)) {
+          message.textContent = "Сайт видалено.";
+          renderSites();
+        }
+      };
+
+      card.appendChild(title);
+      card.appendChild(address);
+      card.appendChild(openButton);
+      card.appendChild(deleteButton);
+
+      siteList.appendChild(card);
     });
+  }
+
+  function addSite() {
+    var name = nameInput.value.trim();
+    var url = normalizeUrl(urlInput.value);
+
+    if (!name) {
+      message.textContent = "Введи назву сайту.";
+      nameInput.focus();
+      return;
+    }
+
+    if (!url) {
+      message.textContent =
+        "Введи правильну адресу сайту.";
+      urlInput.focus();
+      return;
+    }
+
+    var sites = getSites();
+
+    var duplicate = sites.some(function (site) {
+      return site.url === url;
+    });
+
+    if (duplicate) {
+      message.textContent = "Такий сайт уже є у списку.";
+      return;
+    }
+
+    sites.push({
+      id: String(Date.now()) +
+          String(Math.floor(Math.random() * 100000)),
+      name: name,
+      url: url
+    });
+
+    if (saveSites(sites)) {
+      nameInput.value = "";
+      urlInput.value = "";
+
+      message.textContent = "Сайт успішно збережено!";
+      renderSites();
+    }
+  }
+
+  addButton.addEventListener("click", addSite);
+
+  urlInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      addSite();
+    }
+  });
+
+  nameInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      urlInput.focus();
+    }
+  });
+
+  renderSites();
 
 })();
 </script>
-</head>
-<body></body>
+
+</body>
 </html>
