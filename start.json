@@ -1,7 +1,7 @@
 
 {
   "name": "Медіацентр",
-  "version": "1.0",
+  "version": "2.0",
   "type": "list",
   "headline": "Медіацентр",
   "items": [
@@ -15,7 +15,7 @@
     },
     {
       "title": "🌐 Мої сайти",
-      "action": "content:request:interaction:init@https://armstrongskot-cmd.github.io/media-center/index.html"
+      "action": "link:https://armstrongskot-cmd.github.io/media-center/index.html"
     }
   ]
 }
