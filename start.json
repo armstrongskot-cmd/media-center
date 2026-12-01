@@ -1,7 +1,7 @@
 
 {
   "name": "МІЙ МЕДІАЦЕНТР",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "parameter": "menu:https://armstrongskot-cmd.github.io/media-center/menu.json",
   "welcome": "start"
 }
