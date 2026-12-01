@@ -1,21 +1,6 @@
 
 {
   "name": "Медіацентр",
-  "version": "2.0",
-  "type": "list",
-  "headline": "Медіацентр",
-  "items": [
-    {
-      "title": "📻 Радіо",
-      "action": "link:https://radioon.pp.ua"
-    },
-    {
-      "title": "🎬 ZONA",
-      "action": "content:https://m.zona.ms/msx/start.json"
-    },
-    {
-      "title": "🌐 Мої сайти",
-      "action": "link:https://armstrongskot-cmd.github.io/media-center/index.html"
-    }
-  ]
+  "version": "1.0.0",
+  "parameter": "menu:https://armstrongskot-cmd.github.io/media-center/menu.json"
 }
