@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MSX My Sites Plugin</title>
+<script src="//msx.benzac.de/js/tvx-plugin.min.js"></script>
+<script>
+(function () {
+    "use strict";
+
+    var STORAGE_KEY = "my_saved_sites";
+    var storage = null;
+
+    function MySitesHandler() {
+
+        this.init = function () {
+        };
+
+        this.ready = function () {
+            storage = TVXServices.storage;
+        };
+
+        this.handleEvent = function (data) {
+        };
+
+        this.handleData = function (data) {
+        };
+
+        this.handleRequest = function (dataId, data, callback) {
+            var sites = [];
+            var result = null;
+
+            try {
+                sites = storage.get(STORAGE_KEY, []);
+
+                if (typeof sites === "string") {
+                    sites = JSON.parse(sites);
+                }
+
+                if (!Array.isArray(sites)) {
+                    sites = [];
+                }
+
+                if (dataId === "get_sites") {
+                    result = sites;
+                }
+
+                else if (dataId === "add_site") {
+                    var name = data && data.name;
+                    var url = data && data.url;
+
+                    if (!name || !url ||
+                        !/^https?:\/\/.+/i.test(url)) {
+                        callback(null);
+                        return;
+                    }
+
+                    sites.push({
+                        name: String(name),
+                        url: String(url)
+                    });
+
+                    storage.set(STORAGE_KEY, sites);
+                    storage.flush();
+
+                    result = sites;
+                }
+
+                else if (dataId === "delete_site") {
+                    var index = data && data.index;
+
+                    if (typeof index === "number" &&
+                        index >= 0 && index < sites.length) {
+                        sites.splice(index, 1);
+                        storage.set(STORAGE_KEY, sites);
+                        storage.flush();
+                    }
+
+                    result = sites;
+                }
+
+                callback(result);
+
+            } catch (error) {
+                TVXInteractionPlugin.error(
+                    "Помилка роботи зі сховищем",
+                    error,
+                    true
+                );
+                callback(null);
+            }
+        };
+    }
+
+    TVXPluginTools.onReady(function () {
+        TVXInteractionPlugin.setupHandler(
+            new MySitesHandler()
+        );
+        TVXInteractionPlugin.init();
+    });
+
+})();
+</script>
+</head>
+<body></body>
+</html>
